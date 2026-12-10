@@ -1,0 +1,430 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b63"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>Mythical Velocimeter</title><style>
+:root{--accent:#65bdff;--accent2:#a6d9ff;--bg1:#102b63;--bg2:#061226;--dial-text:#ffffff}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--dial-text);font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:linear-gradient(155deg,var(--bg1),var(--bg2));transition:background .2s;position:relative}body.glow:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 75% 48% at 18% 17%,var(--accent) 0%,transparent 72%),radial-gradient(ellipse 65% 42% at 86% 64%,var(--accent2) 0%,transparent 76%);opacity:.23;filter:blur(35px)}body.glow .panel{box-shadow:0 0 22px color-mix(in srgb,var(--accent) 23%,transparent),0 8px 24px #0003}main{max-width:540px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 15px 42px}header{text-align:center}h1{font-size:1.5rem;margin:8px 0 4px}p{color:#d0dcf0;font-size:.86rem;line-height:1.5}.panel{background:#071120a8;border:1px solid #ffffff30;border-radius:20px;padding:15px;margin:15px 0;box-shadow:0 8px 24px #0002}#dial{width:100%;display:block;max-width:460px;margin:0 auto}#digital{text-align:center;padding:4px 0 13px}#speed{font-size:clamp(66px,18vw,106px);font-weight:800;line-height:1.06;font-variant-numeric:tabular-nums;letter-spacing:-.06em}#unit{font-size:1.25rem;color:var(--dial-text);font-weight:750}body.digital #dial,body.techno #dial{display:none}body:not(.techno) #technoGauge{display:none}body.techno #digital{position:relative;margin-top:-246px;height:246px;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;padding:0 0 2px}body.techno #speed{font-size:clamp(55px,15vw,85px)}body.techno #unit{font-size:1.05rem}#technoGauge{display:block;width:100%;max-width:380px;margin:0 auto}#technoProgress{transition:stroke-dashoffset .3s linear}body.techno #others{margin-top:12px}body.digital #speed{font-size:clamp(84px,22vw,132px);padding-top:30px}#others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.other{background:#ffffff12;border-radius:12px;text-align:center;padding:9px 2px;font-size:.98rem;font-weight:700;font-variant-numeric:tabular-nums}.other small{display:block;font-size:.7rem;color:#c9d8ed;margin-top:4px}label{display:block;color:#e0eafa;font-size:.8rem;margin:6px 0}select,button{width:100%;border-radius:12px;padding:12px;font:inherit;color:#fff;background:#233955;border:1px solid #ffffff45}button{background:var(--accent);color:#081626;font-weight:800;border:0;padding:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}#status{min-height:38px;margin-top:12px;color:#fff;font-size:.9rem}#info{color:#c9d8ed;font-size:.8rem}#gps{font-weight:700}#legend{font-size:.75rem;text-align:center;color:#d3def0;margin:4px 0 0}.note{font-size:.75rem}#dialLabel{font-size:17px;font-weight:800;fill:var(--dial-text)}.off{display:none}.tripstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tripstats strong{display:block;font-size:1.2rem}.tripstats small{font-size:.7rem;color:#d7e2f4}.triprow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff2a}.triprow button{width:auto;padding:8px 10px;font-size:.8rem}.tripbuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.tripbuttons button:disabled{opacity:.45}.tripnote{font-size:.75rem}.triprow .details{font-size:.82rem;line-height:1.5}#tripUnitNote{font-size:.75rem;color:#d7e2f4}.triprow{flex-wrap:wrap}.triprow .details{flex:1;min-width:190px}.instruments{display:grid;grid-template-columns:1fr 1fr;gap:10px}.instrument{background:#ffffff12;border:1px solid #ffffff24;border-radius:14px;padding:14px 8px;text-align:center;min-width:0}.instrument .reading{font-size:clamp(25px,7vw,39px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.instrument .kind{font-size:.77rem;color:#c9d8ed;margin-bottom:7px}.instrument .source{font-size:.69rem;color:#c9d8ed;margin-top:5px}.instrument[hidden]{display:none!important}.toggleline{display:flex;gap:8px;align-items:center}.toggleline input{width:18px;height:18px;accent-color:var(--accent)}.toggleline label{margin:0}#instrumentPanel[hidden]{display:none!important}@font-face{font-family:"Mythical Hand";src:url("./mythical-handwriting.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}body.handwritten,body.handwritten button,body.handwritten select{font-family:"Mythical Hand","Comic Neue",cursive!important}body.handwritten{letter-spacing:.015em}body.handwritten #speed{letter-spacing:0}body.handwritten #scale text,body.handwritten #dialLabel,body.handwritten #scaleCaption,body.handwritten #technoGauge text{font-family:"Mythical Hand","Comic Neue",cursive;font-weight:600}body.traffic #needle line{stroke:var(--traffic-color)}body.traffic #needle circle{fill:var(--traffic-color)}body.traffic #dial{filter:drop-shadow(0 0 7px var(--traffic-color))}
+.speed-face{position:relative}
+body.techno #digital{position:absolute;inset:0;margin:0;height:auto;padding:0 0 2px}
+</style></head><body><main><header><h1>🐉 Mythical Velocimeter</h1><p>Speed • Altitude • Weather • GPS</p></header><section class="panel"><div class="speed-face"><svg id="dial" viewBox="0 0 400 340" role="img" aria-label="Single ring analogue speedometer"><g id="scale"></g><g id="needle" transform="rotate(-120 200 190)"><line x1="200" y1="190" x2="200" y2="67" stroke="var(--dial-text)" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="190" r="10" fill="var(--accent)" stroke="var(--dial-text)" stroke-width="3"/></g><text id="dialLabel" x="200" y="293" text-anchor="middle">km/h</text><text id="scaleCaption" x="200" y="321" text-anchor="middle" font-size="11" fill="#d3def0">FULL SCALE</text></svg><svg id="technoGauge" viewBox="0 0 400 400" role="img" aria-label="Speed progress ring"><circle cx="200" cy="200" r="155" fill="none" stroke="#ffffff2b" stroke-width="24"/><circle id="technoProgress" cx="200" cy="200" r="155" fill="none" stroke="var(--accent)" stroke-width="24" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="973.894" stroke-dashoffset="973.894"/><text id="technoCaption" x="200" y="316" text-anchor="middle" fill="var(--dial-text)" font-size="12">0% OF 360 sem/h</text></svg><div id="digital"><div id="speed">0</div><div id="unit">sem/h</div></div></div><div id="others"></div></section><section class="panel" id="instrumentPanel"><div class="instruments"><div class="instrument" id="altitudePanel"><div class="kind">⛰ ALTITUDE</div><div class="reading" id="altitudeReading">—</div><div id="altitudeUnitLabel">unim</div><div class="source" id="altitudeStatus">Waiting for GPS altitude</div></div><div class="instrument" id="temperaturePanel"><div class="kind">🌡 OUTDOOR TEMPERATURE</div><div class="reading" id="temperatureReading">—</div><div id="temperatureUnitLabel">°H</div><div class="source" id="temperatureStatus">Waiting for online weather</div></div></div></section><section class="panel"><div class="grid"><div><label for="primary">Digital unit</label><select id="primary"></select></div><div><label for="analog">Analogue scale unit</label><select id="analog"></select></div><div class="wide"><label for="display">Display mode</label><select id="display"><option value="both">Analogue + digital</option><option value="digital">Digital only</option><option value="techno">Techno progress ring + digital</option><option value="traffic">Traffic-light analogue + digital</option></select></div><div class="wide"><h2 style="font-size:1rem;margin:4px 0">Dashboard instruments</h2></div><div class="toggleline"><input type="checkbox" id="showAltitude" checked><label for="showAltitude">Show altitude</label></div><div class="toggleline"><input type="checkbox" id="showTemperature" checked><label for="showTemperature">Show temperature</label></div><div><label for="altitudeUnit">Altitude unit</label><select id="altitudeUnit"><option value="unim">Unicometres (unim)</option><option value="iunm">I-Unicometres (I-unm)</option><option value="m">Metres (m)</option><option value="ft">Feet (ft)</option></select></div><div><label for="temperatureUnit">Temperature unit</label><select id="temperatureUnit"><option value="H">Hydra (°H)</option><option value="iH">I-Hydra (I-°H)</option><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option><option value="K">Kelvin (K)</option><option value="L">Leviathan (°L)</option></select></div><div class="wide"><label for="fontStyle">App lettering</label><select id="fontStyle"><option value="standard">Standard</option><option value="handwritten">Stylish handwritten (crossed 7)</option></select></div><div class="wide toggleline"><input type="checkbox" id="glow"><label for="glow">Background glow</label></div><div class="wide"><label for="theme">Colour theme — RGB and RYB</label><select id="theme"><optgroup label="RGB colours"><option value="red">RGB Red</option><option value="green">RGB Green</option><option value="blue">RGB Blue</option><option value="cyan">RGB Cyan</option><option value="magenta">RGB Magenta</option><option value="yellow">RGB Yellow</option><option value="violet">RGB Violet</option><option value="teal">RGB Teal</option></optgroup><optgroup label="RYB colours"><option value="rybred">RYB Red</option><option value="rybyellow">RYB Yellow</option><option value="rybblue">RYB Blue</option><option value="orange">RYB Orange</option><option value="purple">RYB Purple</option><option value="rybgreen">RYB Green</option><option value="rybpink">RYB Pink</option><option value="amber">RYB Amber</option><option value="vermillion">RYB Vermillion</option></optgroup><optgroup label="Combinations"><option value="greenyellow">Green + Yellow</option><option value="blueorange">Blue + Orange</option><option value="redpurple">Red + Purple</option><option value="purpleorange">Purple + Orange</option><option value="greenpink">Green + Pink</option><option value="yellowred">Yellow + Red</option><option value="bluered">Blue + Red</option><option value="blueyellow">Blue + Yellow</option><option value="rainbow">RGB Rainbow</option></optgroup></select></div><button id="start" class="wide">Start GPS</button></div><div id="status" aria-live="polite">Ready. Tap Start GPS.</div><div id="info">GPS: <span id="gps">Not started</span> · Accuracy: <span id="accuracy">—</span><div>Last update: <span id="updated">—</span> · Offline: <span id="offline">Checking…</span></div></div></section><section class="panel"><h2 style="margin:0 0 12px;font-size:1.1rem">Trip recorder</h2><div class="grid" style="margin-bottom:12px"><div><label for="tripDistanceUnit">Saved distance unit</label><select id="tripDistanceUnit"></select></div><div><label for="tripSpeedUnit">Saved max-speed unit</label><select id="tripSpeedUnit"></select></div></div><div class="tripstats"><div><strong id="tripTime">00:00</strong><small>Elapsed time</small></div><div><strong id="tripDistance">0.00</strong><small id="tripDistanceLabel">km</small></div><div><strong id="tripMax">0.0</strong><small id="tripMaxLabel">Max km/h</small></div></div><div class="tripbuttons"><button id="tripStart" type="button">Start trip</button><button id="tripStop" type="button" disabled>Stop &amp; save</button></div><p id="tripUnitNote">The selected units are saved with each trip. You can change them later without altering older trips.</p><p id="tripStatus" class="tripnote">Tap Start trip to begin immediately, even at zero speed.</p><p id="tripStorage" class="tripnote" role="status" hidden></p><p id="awakeStatus" class="tripnote" hidden></p><h3 style="font-size:1rem">Saved trips</h3><div id="tripList"></div><button id="exportTrips" type="button" style="margin-top:10px">Export trips as CSV</button><p class="tripnote">Trips are saved on this device only. Clearing browser website data may delete them. The recorder saves progress on this device. If GPS pauses while the app is hidden or the phone locks, distance during that gap is left out.</p></section><p class="note">GPS speed and altitude come from your iPhone. When temperature is enabled, approximate coordinates are sent to Open-Meteo to obtain nearby outdoor weather; no trip history is sent. For the best GPS signal, test outdoors while stationary first. Use your vehicle's own speedometer for driving decisions. Altitude may be unavailable or inaccurate and is not for aviation. Weather needs internet and may differ from roadside conditions. This web app may stop updating when iOS suspends it.</p></main><script>
+'use strict';
+// This GPS start/stop block follows the original working Mythical Speedometer implementation.
+const units={sem:{label:'sem/h',factor:7.2},km:{label:'km/h',factor:3.6},ms:{label:'m/s',factor:1},unm:{label:'unm/s',factor:2},isem:{label:'I-sem/h',factor:1.8},iunm:{label:'I-unm/s',factor:0.5},mph:{label:'mph',factor:3600/1609.344},kn:{label:'kn',factor:3600/1852},fps:{label:'ft/s',factor:3.280839895013123}};
+// A Unitime day contains 20 unihours of 10,000 uniseconds each.
+const secondsPerUnihour = 86400 / 20;
+const secondsPerUnisecond = secondsPerUnihour / 10000;
+// Imperial land league = exactly three statute miles.
+const imperialAdditions = [
+  ['leag','leag/h',3600/4828.032,true,40,5,[10,20]],
+  ['yd','yd/s',1/0.9144,false,60,5,[20,30]],
+  ['drg','drg/h',3600/2414.016,true,80,10,[20,40]],
+  ['ser','ser/h',3600/804.672,true,240,20,[70,110]],
+  ['kep','kep/s',1/0.4572,false,120,10,[35,55]],
+  ['un','un/s',1/0.1524,false,330,30,[110,160]],
+  ['idrg','I-drg/h',3600/9656.064,true,20,5,[5,10]],
+  ['iser','I-ser/h',3600/3218.688,true,60,5,[15,30]],
+  ['ikep','I-kep/s',1/1.8288,false,30,5,[10,15]],
+  ['iun','I-un/s',1/0.6096,false,90,10,[25,40]]
+];
+for(const [key,label,factor] of imperialAdditions) units[key]={label,factor};
+const unitimeUnits = [
+  {key:'kmUnh', base:'km', label:'km/unh', perUnihour:true, max:220, step:20, limits:[70,110]},
+  {key:'miUnh', base:'mph', label:'mi/unh', perUnihour:true, max:150, step:15, limits:[40,65]},
+  {key:'nmiUnh', base:'kn', label:'nmi/unh', perUnihour:true, max:120, step:10, limits:[35,60]},
+  {key:'semUnh', base:'sem', label:'sem/unh', perUnihour:true, max:450, step:50, limits:[145,215]},
+  {key:'isemUnh', base:'isem', label:'I-sem/unh', perUnihour:true, max:110, step:10, limits:[35,55]},
+  {key:'mUns', base:'ms', label:'m/uns', max:25, step:5, limits:[5,10]},
+  {key:'ftUns', base:'fps', label:'ft/uns', max:75, step:5, limits:[25,35]},
+  {key:'unmUns', base:'unm', label:'unm/uns', max:45, step:5, limits:[15,20]},
+  {key:'iunmUns', base:'iunm', label:'I-unm/uns', max:15, step:5, limits:[5,10]}
+];
+for(const [key,label,factor,hour,max,step,limits] of imperialAdditions){
+  const ratio=hour?1.2:secondsPerUnisecond;
+  const newStep=Math.max(5,Math.round(step*ratio/5)*5);
+  const newMax=Math.ceil(max*ratio/newStep)*newStep;
+  const yellow=Math.max(5,Math.round(limits[0]*ratio/5)*5);
+  const red=Math.max(yellow+5,Math.round(limits[1]*ratio/5)*5);
+  unitimeUnits.push({key:key+(hour?'Unh':'Uns'),base:key,label:label.replace(/\/(h|s)$/,hour?'/unh':'/uns'),perUnihour:hour,max:Math.max(newMax,red+newStep),step:newStep,limits:[yellow,red]});
+}
+for (const {key, base, label, perUnihour} of unitimeUnits) {
+  const ratio = perUnihour ? secondsPerUnihour / 3600 : secondsPerUnisecond;
+  units[key] = {label, factor: units[base].factor * ratio};
+}
+const themes={red:['#ff5a5a','#79131c','#270b16'],green:['#61e88c','#12603a','#071f19'],blue:['#65bdff','#102b63','#061226'],cyan:['#59f1ec','#0b6271','#07232f'],magenta:['#ff74df','#782260','#2b1035'],yellow:['#ffe15b','#78651b','#29200d'],rybred:['#ff6250','#822c20','#2a1010'],rybyellow:['#ffe166','#88600c','#29200a'],rybblue:['#6a9eff','#173c91','#0c1939'],orange:['#ffac55','#98501b','#341c10'],purple:['#c494ff','#573084','#20132e'],rybgreen:['#87d86c','#397337','#132a15'],rybpink:['#ff9acb','#933b69','#38172b'],greenyellow:['#e6f56a','#217f43','#536512'],blueorange:['#ffad56','#144b9b','#673a16'],redpurple:['#ff829c','#9c2039','#461b6d'],purpleorange:['#b780fa','#6d2cb5','#34154e'],greenpink:['#ff9ed3','#198a54','#0c3627'],yellowred:['#ff5858','#d7b329','#523110'],bluered:['#ff6262','#1455c4','#0b234a'],blueyellow:['#ffed68','#1664c8','#092a53'],violet:['#a778ff','#4d2788','#1d1239'],teal:['#55d9c8','#12645d','#082c2b'],amber:['#ffbf42','#986018','#3c230b'],vermillion:['#ff6247','#97321e','#38170f'],rainbow:['#79d8ff','#6a1a7d','#0c3974']};
+const comboText={greenyellow:'#f3fa65',blueorange:'#ffb65d',redpurple:'#e3a0ff',purpleorange:'#ffb65d',greenpink:'#ff9ed3',yellowred:'#ff5858',bluered:'#ff6262',blueyellow:'#ffed68'};const $=id=>document.getElementById(id);let watch=null,kmh=0,hasSpeed=false;
+for (const id of ['primary', 'analog', 'tripSpeedUnit']) {
+  const ordinary = document.createElement('optgroup');
+  ordinary.label = 'Ordinary time';
+  const unitime = document.createElement('optgroup');
+  unitime.label = 'Unitime';
+  for (const [key, unit] of Object.entries(units)) {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = unit.label;
+    (unitimeUnits.some(entry => entry.key === key) ? unitime : ordinary).append(option);
+  }
+  $(id).append(ordinary, unitime);
+}
+for(const [key,label] of Object.entries({km:'km',sem:'serpimetres (sem)',isem:'I-serpimetres (I-sem)',m:'metres (m)',unm:'unicometres (unm)',iunm:'I-unicometres (I-unm)',mi:'miles (mi)',nmi:'nautical miles (nmi)',leag:'leagues (leag)',yd:'yards (yd)',ft:'feet (ft)',in:'inches (in)',drg:'drags (drg)',ser:'serpys (ser)',kep:'kelps (kep)',un:'unis (un)',pg:'pegs (pg)',idrg:'I-drags (I-drg)',iser:'I-serpys (I-ser)',ikep:'I-kelps (I-kep)',iun:'I-unis (I-un)',ipg:'I-pegs (I-pg)'})){const o=document.createElement('option');o.value=key;o.textContent=label;$('tripDistanceUnit').append(o)}
+const defaults={tripDistanceUnit:'km',tripSpeedUnit:'km',primary:'sem',analog:'km',display:'both',theme:'blue',fontStyle:'standard'};for(const [id,def] of Object.entries(defaults)){let stored;try{stored=localStorage.getItem('myth4_'+id)}catch(e){};$(id).value=stored&&[...$(id).options].some(o=>o.value===stored)?stored:def;$(id).addEventListener('change',()=>{try{localStorage.setItem('myth4_'+id,$(id).value)}catch(e){}render()})}
+const distanceUnits={km:{label:'km',factor:1},sem:{label:'sem',factor:2},isem:{label:'I-sem',factor:0.5},iunm:{label:'I-unm',factor:500},m:{label:'m',factor:1000},unm:{label:'unm',factor:2000},mi:{label:'mi',factor:1/1.609344},nmi:{label:'nmi',factor:1/1.852},serpy:{label:'serpy',factor:1/1.609344*11/10},leag:{label:'leag',factor:1000/4828.032},yd:{label:'yd',factor:1000/0.9144},ft:{label:'ft',factor:1000/0.3048},in:{label:'in',factor:1000/0.0254},drg:{label:'drg',factor:1000/2414.016},ser:{label:'ser',factor:1000/804.672},kep:{label:'kep',factor:1000/0.4572},un:{label:'un',factor:1000/0.1524},pg:{label:'pg',factor:1000/0.0127},idrg:{label:'I-drg',factor:1000/9656.064},iser:{label:'I-ser',factor:1000/3218.688},ikep:{label:'I-kep',factor:1000/1.8288},iun:{label:'I-un',factor:1000/0.6096},ipg:{label:'I-pg',factor:1000/0.0508}};const legacySpeedUnits={serpy:{label:'serpy/h',factor:(3600/1609.344)*11/10}};function tripSpeedDef(k){return units[k]||legacySpeedUnits[k]||units.km}function distValue(k,km){return km*(distanceUnits[k]||distanceUnits.km).factor}function speedValue(k,kmh){return kmh/3.6*tripSpeedDef(k).factor}function tripNumber(v){return v>=100?v.toFixed(1):v.toFixed(2)}
+function n(k){return kmh/3.6*units[k].factor}function fmt(x){return x>=100?x.toFixed(1):x.toFixed(2)}
+function svgEl(tag,attrs,txt){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(txt!==undefined)el.textContent=txt;return el}
+function pt(r,d){const a=(d-90)*Math.PI/180;return [200+r*Math.cos(a),190+r*Math.sin(a)]}
+// Each scale uses exact, evenly spaced integer labels ending in 0 or 5.
+const dialScales={sem:{max:360,step:40},km:{max:180,step:20},ms:{max:50,step:5},unm:{max:100,step:10},isem:{max:90,step:10},iunm:{max:25,step:5},mph:{max:120,step:20},kn:{max:100,step:10},fps:{max:165,step:15}};
+function arcSegment(r,from,to){const a=pt(r,from),b=pt(r,to);return `M ${a[0]} ${a[1]} A ${r} ${r} 0 ${to-from>180?1:0} 1 ${b[0]} ${b[1]}`}
+const trafficLimits={sem:[120,180],km:[60,90],ms:[15,25],unm:[35,50],isem:[30,45],iunm:[10,15],mph:[35,55],kn:[30,50],fps:[55,80]};
+for(const [key,label,factor,hour,max,step,limits] of imperialAdditions){dialScales[key]={max,step};trafficLimits[key]=limits;}
+for (const {key, max, step, limits} of unitimeUnits) {
+  dialScales[key] = {max, step};
+  trafficLimits[key] = limits;
+}
+function trafficColor(v,k){const [yellow,red]=trafficLimits[k];return v>=red?'#ff4f59':v>=yellow?'#ffdc43':'#48e68c'}
+function drawDial(){const g=$('scale');g.replaceChildren();const r=150,start=-120,end=120;
+ const traffic=$('display').value==='traffic';const k=$('analog').value,scale=dialScales[k],max=scale.max,count=max/scale.step;const [yellowAt,redAt]=trafficLimits[k];
+ if(traffic){g.append(svgEl('path',{d:arcSegment(r,start,end),fill:'none',stroke:'#ffffff35','stroke-width':11,'stroke-linecap':'round'}));
+  const selectedSpeed=Math.max(0,n(k)),frac=Math.min(1,selectedSpeed/max);
+  const stops=[{lo:0,hi:yellowAt,color:'#48e68c'},{lo:yellowAt,hi:redAt,color:'#ffdc43'},{lo:redAt,hi:Infinity,color:'#ff4f59'}];
+  
+  for(const part of stops){const a=Math.min(1,part.lo/max),b=Math.min(frac,part.hi/max);if(b>a+0.00001){g.append(svgEl('path',{d:arcSegment(r,start+a*240,start+b*240),fill:'none',stroke:part.color,'stroke-width':11,'stroke-linecap':'butt'}))}}
+  document.documentElement.style.setProperty('--traffic-color',trafficColor(selectedSpeed,k));
+ }else{g.append(svgEl('path',{d:arcSegment(r,start,end),fill:'none',stroke:'var(--accent)','stroke-width':5,'stroke-linecap':'round'}))}
+ for(let i=0;i<=count;i++){const d=start+i*240/count,a=pt(149,d),b=pt(133,d),c=pt(110,d);g.append(svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--dial-text)','stroke-width':i===0||i===count?3:1.6}));g.append(svgEl('text',{x:c[0],y:c[1]+4,'text-anchor':'middle',fill:'var(--dial-text)','font-size':12,'font-weight':'600'},String(i*scale.step)))}
+ const current=n(k),angle=start+Math.max(0,Math.min(1,current/max))*240;$('needle').setAttribute('transform',`rotate(${angle} 200 190)`);$('dialLabel').textContent=units[k].label;$('scaleCaption').textContent=traffic?'GREEN < '+yellowAt+' · YELLOW < '+redAt+' · RED ≥ '+redAt+' '+units[k].label:'FULL SCALE = '+max+' '+units[k].label;
+}
+function applyHandwriting(){document.body.classList.toggle("handwritten",$("fontStyle").value==="handwritten")}
+
+function render(){const key=$('theme').value,t=themes[key]||themes.blue;const combo=comboText[key];document.documentElement.style.setProperty('--accent',combo?t[1]:t[0]);document.documentElement.style.setProperty('--dial-text',combo||'#ffffff');document.documentElement.style.setProperty('--bg1',t[1]);document.documentElement.style.setProperty('--bg2',t[2]);document.querySelector('meta[name="theme-color"]').content=t[1];document.body.classList.toggle('glow',$('glow').checked);document.body.classList.toggle('digital',$('display').value==='digital');document.body.classList.toggle('traffic',$('display').value==='traffic');document.body.classList.toggle('techno',$('display').value==='techno');$('speed').textContent=hasSpeed?fmt(n($('primary').value)):'—';$('unit').textContent=units[$('primary').value].label;const o=$('others');o.replaceChildren();for(const [k,u] of Object.entries(units)){if(k===$('primary').value)continue;const d=document.createElement('div');d.className='other';d.textContent=hasSpeed?fmt(n(k)):'—';const small=document.createElement('small');small.textContent=u.label;d.append(small);o.append(d)}drawDial();const progressUnit=$('primary').value,progressMax=dialScales[progressUnit].max;const ratio=Math.max(0,Math.min(1,n(progressUnit)/progressMax));$('technoProgress').setAttribute('stroke-dashoffset',String(973.894*(1-ratio)));$('technoCaption').textContent=Math.round(ratio*100)+'% OF '+progressMax+' '+units[progressUnit].label;if(key==='rainbow'){const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');const grad=svgEl('linearGradient',{id:'rainbowGaugeGradient',x1:'0%',y1:'0%',x2:'100%',y2:'100%'});['#ff4040','#ff9a30','#fff052','#3cdb71','#42baff','#9a65ff','#ff68c9'].forEach((c,i)=>grad.append(svgEl('stop',{offset:(i/6*100)+'%','stop-color':c})));defs.append(grad);$('scale').prepend(defs);if($('display').value!=='traffic')$('scale').querySelectorAll('path').forEach(x=>x.setAttribute('stroke','url(#rainbowGaugeGradient)'));$('scale').querySelectorAll('text').forEach((x,i)=>x.setAttribute('fill',['#ff7474','#ffb34b','#fff17b','#79ec97','#77d5ff','#b899ff','#ff9bd5'][i%7]));$('technoProgress').setAttribute('stroke','url(#rainbowTechnoGradient)');const techDefs=document.createElementNS('http://www.w3.org/2000/svg','defs');const techGrad=svgEl('linearGradient',{id:'rainbowTechnoGradient',x1:'0%',y1:'0%',x2:'100%',y2:'100%'});['#ff4040','#ff9a30','#fff052','#3cdb71','#42baff','#9a65ff','#ff68c9'].forEach((c,i)=>techGrad.append(svgEl('stop',{offset:(i/6*100)+'%','stop-color':c})));techDefs.append(techGrad);$('technoGauge').querySelectorAll('defs').forEach(x=>x.remove());$('technoGauge').prepend(techDefs);$('dialLabel').setAttribute('fill','#ffda67');$('speed').style.background='linear-gradient(90deg,#ff7878,#ffcb4e,#7be89a,#72c6ff,#cf92ff)';$('speed').style.webkitBackgroundClip='text';$('speed').style.backgroundClip='text';$('speed').style.color='transparent'}else{$('technoProgress').setAttribute('stroke','var(--accent)');$('dialLabel').removeAttribute('fill');$('speed').style.background='';$('speed').style.webkitBackgroundClip='';$('speed').style.backgroundClip='';$('speed').style.color=''}applyHandwriting() }
+// Optional instruments are independent of the proven speed GPS acquisition.
+const GLOW_KEY='myth43_background_glow';try{$('glow').checked=localStorage.getItem(GLOW_KEY)==='true'}catch(e){}$('glow').addEventListener('change',()=>{try{localStorage.setItem(GLOW_KEY,String($('glow').checked))}catch(e){}render()});
+const DASH_PREF='myth4_dashboard_prefs_v1';
+let altitudeMetres=null,weatherCelsius=null,weatherAt=0,weatherBusy=false,weatherLocation=null;
+const altUnits={unim:['unim',v=>v*2],iunm:['I-unm',v=>v/2],m:['m',v=>v],ft:['ft',v=>v*3.280839895]};
+const tempUnits={H:['°H',v=>v*2],iH:['I-°H',v=>v/2],C:['°C',v=>v],F:['°F',v=>v*9/5+32],K:['K',v=>v+273.15],L:['°L',v=>(v+273.15)*2]};
+function dashboardRender(){const au=$('altitudeUnit').value,tu=$('temperatureUnit').value;
+ $('altitudePanel').hidden=!$('showAltitude').checked;$('temperaturePanel').hidden=!$('showTemperature').checked;
+ $('instrumentPanel').hidden=!$('showAltitude').checked&&!$('showTemperature').checked;
+ $('altitudeUnitLabel').textContent=altUnits[au][0];$('temperatureUnitLabel').textContent=tempUnits[tu][0];
+ $('altitudeReading').textContent=altitudeMetres===null?'—':altUnits[au][1](altitudeMetres).toFixed(1);
+ $('temperatureReading').textContent=weatherCelsius===null?'—':tempUnits[tu][1](weatherCelsius).toFixed(1);
+}
+function dashboardSave(){try{localStorage.setItem(DASH_PREF,JSON.stringify({showAltitude:$('showAltitude').checked,showTemperature:$('showTemperature').checked,altitudeUnit:$('altitudeUnit').value,temperatureUnit:$('temperatureUnit').value}))}catch(e){}dashboardRender();if($('showTemperature').checked&&weatherLocation)fetchWeather(weatherLocation.latitude,weatherLocation.longitude)}
+try{const p=JSON.parse(localStorage.getItem(DASH_PREF)||'{}');for(const k of ['showAltitude','showTemperature'])if(typeof p[k]==='boolean')$(k).checked=p[k];for(const k of ['altitudeUnit','temperatureUnit'])if(p[k]&&[...$(k).options].some(o=>o.value===p[k]))$(k).value=p[k]}catch(e){}
+for(const k of ['showAltitude','showTemperature','altitudeUnit','temperatureUnit'])$(k).addEventListener('change',dashboardSave);
+function dashboardGPS(p){const a=p.coords.altitude;altitudeMetres=Number.isFinite(a)?a:null;
+ $('altitudeStatus').textContent=altitudeMetres===null?'GPS altitude unavailable':'GPS estimate · not for navigation';dashboardRender();
+ if(Number.isFinite(p.coords.latitude)&&Number.isFinite(p.coords.longitude)){
+ weatherLocation={latitude:p.coords.latitude,longitude:p.coords.longitude};
+ if($('showTemperature').checked)fetchWeather(p.coords.latitude,p.coords.longitude);
+ }}
+async function fetchWeather(lat,lon){if(weatherBusy||Date.now()-weatherAt<15*60*1000)return;
+ if(!navigator.onLine){$('temperatureStatus').textContent='Offline · last available reading';return}
+ weatherBusy=true;weatherAt=Date.now();$('temperatureStatus').textContent='Updating nearby weather…';
+ try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+ let response;try{response=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat.toFixed(4))+'&longitude='+encodeURIComponent(lon.toFixed(4))+'&current=temperature_2m&timezone=auto',{signal:controller.signal})}finally{clearTimeout(timeout)}
+ if(!response.ok)throw Error('Weather service unavailable');const data=await response.json();const value=data?.current?.temperature_2m;
+ if(!Number.isFinite(value))throw Error('Temperature missing');weatherCelsius=value;$('temperatureStatus').textContent='Nearby air temperature · '+new Date().toLocaleTimeString();dashboardRender();
+ }catch(e){$('temperatureStatus').textContent=weatherCelsius===null?'Weather unavailable · internet needed':'Last available weather · update failed'}finally{weatherBusy=false}}
+dashboardRender();
+const TRIP_KEY = 'myth4_trips_v1';
+const ACTIVE_TRIP_KEY = 'myth_velocimeter_active_v1';
+const MAX_FIX_GAP = 15000;
+let savedTrips = [];
+let trip = null;
+let previousFix = null;
+let gpsGeneration = 0;
+let wakeLock = null;
+let requestingWakeLock = false;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(TRIP_KEY));
+  if (Array.isArray(saved)) savedTrips = saved;
+  const active = JSON.parse(localStorage.getItem(ACTIVE_TRIP_KEY));
+  if (active && Number.isFinite(active.started) && !savedTrips.some(item => item.id === active.id)) {
+    trip = active;
+    if (trip.lastFix && !trip.waitingAfterGap) {
+      trip.gaps++;
+      trip.waitingAfterGap = true;
+    }
+  }
+} catch (error) {
+  showStorageError('Trip storage could not be read on this device.');
+}
+
+function tripMessage(message) {
+  $('tripStatus').textContent = message;
+}
+
+function showStorageError(message) {
+  $('tripStorage').textContent = message;
+  $('tripStorage').hidden = !message;
+}
+
+function storeActiveTrip() {
+  try {
+    localStorage.setItem(ACTIVE_TRIP_KEY, JSON.stringify(trip));
+    showStorageError('');
+  } catch (error) {
+    showStorageError('Automatic saving is unavailable. Keep this page open until you can save the trip.');
+  }
+}
+
+function writeSavedTrips(trips) {
+  try {
+    localStorage.setItem(TRIP_KEY, JSON.stringify(trips));
+    savedTrips = trips;
+    showStorageError('');
+    return true;
+  } catch (error) {
+    showStorageError('Could not write saved trips on this device.');
+    return false;
+  }
+}
+
+function elapsed(ms) {
+  const seconds = Math.floor(Math.max(0, ms) / 1000);
+  return [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60]
+    .map(value => String(value).padStart(2, '0')).join(':');
+}
+
+function updateTrip() {
+  const distanceUnit = $('tripDistanceUnit').value;
+  const speedUnit = $('tripSpeedUnit').value;
+  $('tripDistanceLabel').textContent = distanceUnits[distanceUnit].label;
+  $('tripMaxLabel').textContent = 'Max ' + tripSpeedDef(speedUnit).label;
+  $('tripTime').textContent = elapsed(trip ? Date.now() - trip.started : 0);
+  $('tripDistance').textContent = tripNumber(distValue(distanceUnit, trip?.distance ?? 0));
+  $('tripMax').textContent = tripNumber(speedValue(speedUnit, trip?.max ?? 0));
+}
+
+function updateTripControls() {
+  $('tripStart').disabled = Boolean(trip);
+  $('tripStop').disabled = !trip;
+  updateTrip();
+}
+
+function breakTripInterval() {
+  previousFix = null;
+  if (!trip) return;
+  if (trip.lastFix && !trip.waitingAfterGap) {
+    trip.gaps++;
+    trip.waitingAfterGap = true;
+  }
+  storeActiveTrip();
+}
+
+function recordFix(position) {
+  if (!trip || document.hidden) return;
+  const { speed, accuracy } = position.coords;
+  const time = position.timestamp;
+  if (!Number.isFinite(time) || time < trip.started || time <= trip.lastFix) return;
+
+  if (!Number.isFinite(accuracy) || accuracy > 100 || !Number.isFinite(speed) || speed < 0 || speed > 85) {
+    breakTripInterval();
+    tripMessage('Trip open · waiting for a valid GPS speed reading.');
+    return;
+  }
+
+  if (previousFix) {
+    const duration = time - previousFix.time;
+    if (duration <= MAX_FIX_GAP) {
+      trip.distance += (previousFix.speed + speed) / 2 * duration / 1e6;
+      trip.samples++;
+    } else {
+      trip.gaps++;
+    }
+  }
+
+  trip.max = Math.max(trip.max, speed * 3.6);
+  trip.lastFix = time;
+  trip.waitingAfterGap = false;
+  previousFix = { time, speed };
+  storeActiveTrip();
+  updateTrip();
+  tripMessage(trip.gaps ? 'Recording · GPS gaps left out: ' + trip.gaps : 'Recording · live GPS.');
+}
+
+function displayWakeLock() {
+  $('awakeStatus').hidden = !trip;
+  $('awakeStatus').textContent = wakeLock
+    ? 'Screen wake lock active while this page is visible.'
+    : 'Keep the app visible and the screen awake for continuous GPS.';
+}
+
+async function keepScreenAwake() {
+  displayWakeLock();
+  if (!trip || document.hidden || !navigator.wakeLock || wakeLock || requestingWakeLock) return;
+  requestingWakeLock = true;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (!trip || document.hidden) {
+      await lock.release();
+      return;
+    }
+    wakeLock = lock;
+    lock.addEventListener('release', () => {
+      if (wakeLock === lock) wakeLock = null;
+      displayWakeLock();
+    });
+  } catch (error) {
+    // Recording can continue if the browser declines the wake lock.
+  } finally {
+    requestingWakeLock = false;
+    displayWakeLock();
+  }
+}
+
+function releaseWakeLock() {
+  const lock = wakeLock;
+  wakeLock = null;
+  if (lock) lock.release().catch(() => {});
+  displayWakeLock();
+}
+
+function clearGPS() {
+  gpsGeneration++;
+  if (watch !== null) navigator.geolocation.clearWatch(watch);
+  watch = null;
+  $('start').textContent = 'Start GPS';
+  hasSpeed = false;
+  kmh = 0;
+  render();
+}
+
+function startGPS() {
+  if (watch !== null) return;
+  if (!navigator.geolocation || !window.isSecureContext) {
+    $('status').textContent = 'GPS needs a browser with location access on an HTTPS page.';
+    return;
+  }
+  $('status').textContent = 'Waiting for location permission or a GPS fix…';
+  $('gps').textContent = 'Connecting';
+  const generation = ++gpsGeneration;
+  try {
+    watch = navigator.geolocation.watchPosition(position => {
+      if (generation !== gpsGeneration || document.hidden) return;
+      const { speed, accuracy } = position.coords;
+      $('accuracy').textContent = Number.isFinite(accuracy) ? Math.round(accuracy) + ' m' : '—';
+      $('updated').textContent = new Date(position.timestamp).toLocaleTimeString();
+      $('gps').textContent = 'Connected';
+      dashboardGPS(position);
+      recordFix(position);
+      hasSpeed = Number.isFinite(speed) && speed >= 0;
+      kmh = hasSpeed ? speed * 3.6 : 0;
+      render();
+      $('status').textContent = hasSpeed ? 'Live GPS speed.' : 'GPS location received. Waiting for a speed reading.';
+    }, error => {
+      if (generation !== gpsGeneration || document.hidden) return;
+      breakTripInterval();
+      hasSpeed = false;
+      kmh = 0;
+      render();
+      $('gps').textContent = 'Waiting';
+      const messages = {
+        1: 'Location permission denied. Allow location access in Safari or iPhone Settings, then tap Start GPS.',
+        2: 'Location unavailable. Waiting for a GPS fix.',
+        3: 'GPS fix timed out. Still listening for updates.'
+      };
+      $('status').textContent = messages[error.code] || 'Waiting for a GPS fix.';
+      if (trip) tripMessage('Trip open · waiting for GPS.');
+      if (error.code === 1) {
+        clearGPS();
+        $('gps').textContent = 'Permission denied';
+      }
+    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+    $('start').textContent = 'Stop GPS';
+  } catch (error) {
+    $('gps').textContent = 'Unavailable';
+    $('status').textContent = 'GPS could not start. Check location access and try again.';
+  }
+}
+
+$('start').onclick = () => {
+  if (watch === null) {
+    if (trip) {
+      trip.gpsEnabled = true;
+      storeActiveTrip();
+    }
+    startGPS();
+    return;
+  }
+  clearGPS();
+  if (trip) {
+    trip.gpsEnabled = false;
+    breakTripInterval();
+    tripMessage('GPS stopped. Tap Start GPS to continue this trip.');
+  }
+  $('gps').textContent = 'Stopped';
+  $('status').textContent = 'GPS stopped.';
+};
+
+function resumeTrip() {
+  if (!trip || document.hidden) return;
+  keepScreenAwake();
+  if (trip.gpsEnabled) startGPS();
+}
+
+function pauseForBackground() {
+  if (!trip) return;
+  breakTripInterval();
+  releaseWakeLock();
+}
+
+function returnToTrip() {
+  if (!trip || document.hidden) return;
+  if (trip.gpsEnabled) {
+    clearGPS();
+    tripMessage('Trip open · waiting for a fresh GPS fix.');
+  }
+  updateTrip();
+  resumeTrip();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseForBackground();
+  else returnToTrip();
+});
+window.addEventListener('pagehide', pauseForBackground);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) returnToTrip();
+});
+
+for (const id of ['tripDistanceUnit', 'tripSpeedUnit']) {
+  $(id).addEventListener('change', updateTrip);
+}
+
+$('tripStart').onclick = () => {
+  if (trip) return;
+  const started = Date.now();
+  trip = { id: started, started, distance: 0, max: 0, samples: 0, gaps: 0, lastFix: 0, gpsEnabled: true };
+  storeActiveTrip();
+  updateTripControls();
+  tripMessage('Trip started · waiting for GPS.');
+  resumeTrip();
+};
+
+$('tripStop').onclick = () => {
+  if (!trip) return;
+  const { id, started, distance, max, samples, gaps } = trip;
+  const done = { id, started, distance, max, samples, gaps, duration: Date.now() - started,
+    distanceUnit: $('tripDistanceUnit').value, speedUnit: $('tripSpeedUnit').value };
+  if (!writeSavedTrips([done, ...savedTrips.filter(item => item.id !== id)])) {
+    tripMessage('The trip is still open. Tap Stop & save to retry.');
+    return;
+  }
+  trip = null;
+  previousFix = null;
+  storeActiveTrip();
+  releaseWakeLock();
+  updateTripControls();
+  renderTrips();
+  tripMessage('Trip saved.' + (gaps ? ' GPS gaps left out: ' + gaps + '.' : ''));
+};
+
+function renderTrips(){const el=$('tripList');el.replaceChildren();if(!savedTrips.length){const p=document.createElement('p');p.textContent='No saved trips yet.';el.append(p)}for(const a of savedTrips){const row=document.createElement('div');row.className='triprow';const detail=document.createElement('div');detail.className='details';const du=distanceUnits[a.distanceUnit]?a.distanceUnit:'km',su=(units[a.speedUnit]||legacySpeedUnits[a.speedUnit])?a.speedUnit:'km';detail.textContent=new Date(a.started).toLocaleString()+' · '+elapsed(a.duration)+' · '+tripNumber(distValue(du,a.distance))+' '+distanceUnits[du].label+' · max '+tripNumber(speedValue(su,a.max))+' '+tripSpeedDef(su).label;const b=document.createElement('button');b.textContent='Delete';b.type='button';b.onclick=()=>{if(!confirm('Delete this saved trip?'))return;if(writeSavedTrips(savedTrips.filter(x=>x.id!==a.id)))renderTrips()};row.append(detail,b);el.append(row)}}
+$('exportTrips').onclick=()=>{if(!savedTrips.length){tripMessage('No saved trips to export.');return}const rows=[['Date','Duration seconds','Distance','Distance unit','Max speed','Speed unit','Valid intervals','GPS gaps'],...savedTrips.map(t=>{const du=distanceUnits[t.distanceUnit]?t.distanceUnit:'km',su=(units[t.speedUnit]||legacySpeedUnits[t.speedUnit])?t.speedUnit:'km';return[new Date(t.started).toISOString(),Math.round(t.duration/1000),distValue(du,t.distance).toFixed(3),distanceUnits[du].label,speedValue(su,t.max).toFixed(2),tripSpeedDef(su).label,t.samples,t.gaps]})];const csv=rows.map(r=>r.join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='mythical-velocimeter-trips.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)};
+setInterval(()=>{if(trip)updateTrip()},1000);renderTrips();updateTripControls();
+if (trip) {
+  tripMessage('Unfinished trip restored.');
+  resumeTrip();
+}
+
+if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offline').textContent='Ready (cached)'}).catch(()=>{$('offline').textContent='Unavailable'})}else $('offline').textContent='Unsupported';render();
+</script></body></html>

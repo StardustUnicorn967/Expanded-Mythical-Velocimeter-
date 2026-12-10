@@ -1,0 +1,16 @@
+{
+  "name": "Mythical Velocimeter",
+  "short_name": "Velocimeter",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#102b63",
+  "theme_color": "#102b63",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
